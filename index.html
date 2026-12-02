@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#233c7b">
+  <title>Estructuras de Lewis · Actividad</title>
+  <meta name="description" content="Arma la estructura de Lewis de varios compuestos colocando los átomos y sus electrones, y comprueba la regla del octeto.">
+  <link rel="preload" href="fonts/lato-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/lewis.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#actividad">Saltar a la actividad</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="34" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <text x="20" y="25.5" text-anchor="middle" font-size="14" font-weight="900" fill="currentColor" font-family="Lato, system-ui, sans-serif">O</text>
+          <circle cx="16.5" cy="9.5" r="2" fill="currentColor"/><circle cx="23.5" cy="9.5" r="2" fill="currentColor"/>
+          <circle cx="16.5" cy="31" r="2" fill="currentColor"/><circle cx="23.5" cy="31" r="2" fill="currentColor"/>
+          <circle cx="9" cy="17" r="2" fill="#f6a62e"/><circle cx="9" cy="23" r="2" fill="#f6a62e"/>
+        </svg>
+        <div>
+          <h1>Estructuras de Lewis</h1>
+          <p class="brand-sub">Actividad interactiva de química</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="actividad" tabindex="-1">
+    <section class="toolbar" aria-label="Compuesto y modo de trabajo">
+      <div class="wrap toolbar-inner">
+        <div class="field comp-field">
+          <span class="field-label" id="comp-label">Compuesto <span class="progreso" id="lw-progreso"></span></span>
+          <div class="comps" id="lw-comps" role="group" aria-labelledby="comp-label"></div>
+        </div>
+        <div class="field modo-field">
+          <span class="field-label" id="modo-label">Cómo quieres trabajar</span>
+          <div class="seg" id="lw-modo" role="group" aria-labelledby="modo-label">
+            <button type="button" data-m="armar" class="active" aria-pressed="true">Acomodo los átomos</button>
+            <button type="button" data-m="electrones" aria-pressed="false">Átomos ya acomodados</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap content">
+      <div class="layout">
+        <section class="card tablero-card" aria-labelledby="lw-titulo">
+          <div class="board-head">
+            <h2 id="lw-titulo">Arma la estructura de Lewis</h2>
+            <p class="instr" id="lw-instr"></p>
+          </div>
+
+          <svg id="lw-tablero" class="tablero" viewBox="0 0 600 360" aria-label="Tablero para armar la estructura"></svg>
+
+          <div class="piezas">
+            <div class="piezas-atomos" id="lw-piezas-atomos">
+              <span class="field-label">Átomos por colocar</span>
+              <div class="bandeja" id="lw-bandeja"></div>
+            </div>
+            <div class="piezas-e">
+              <span class="field-label">Electrones</span>
+              <div class="fuente-row">
+                <button class="fuente-e" id="lw-fuente" type="button" aria-label="Electrón: arrástralo a un lado de un átomo o entre dos átomos">
+                  <span class="esfera"></span><span class="esfera"></span>
+                </button>
+                <p class="contador"><b id="lw-quedan">0</b> por colocar<br><span id="lw-de"></span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="herramientas">
+            <div class="seg herr" id="lw-herr" role="group" aria-label="Herramienta">
+              <button type="button" data-h="poner" class="active" aria-pressed="true"><span class="punto" aria-hidden="true"></span> Poner</button>
+              <button type="button" data-h="quitar" aria-pressed="false"><span aria-hidden="true">✕</span> Quitar</button>
+            </div>
+            <div class="acciones">
+              <button class="btn btn-ghost-dark" id="lw-reiniciar" type="button">Empezar de nuevo</button>
+              <button class="btn btn-ghost-dark" id="lw-solucion" type="button">Ver solución</button>
+              <button class="btn btn-primary" id="lw-comprobar" type="button">
+                Comprobar
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="lado">
+          <section class="card resultado" id="lw-resultado" hidden aria-labelledby="res-title" tabindex="-1">
+            <h2 id="res-title">Resultado</h2>
+            <p class="veredicto" id="lw-veredicto"></p>
+            <ul class="revision" id="lw-revision"></ul>
+          </section>
+
+          <section class="card info" aria-labelledby="val-title">
+            <h2 id="val-title">Electrones de valencia</h2>
+            <p class="note">Son los electrones de la última capa (lo subrayado en la configuración). Son los que se dibujan como puntos.</p>
+            <table class="valencia">
+              <thead><tr><th scope="col">Átomo</th><th scope="col">Configuración</th><th scope="col">e⁻ de valencia</th></tr></thead>
+              <tbody id="lw-valencia"></tbody>
+              <tfoot><tr><th scope="row" colspan="2">Total para dibujar</th><td id="lw-total"></td></tr></tfoot>
+            </table>
+          </section>
+
+          <section class="card pasos" aria-labelledby="pasos-title">
+            <h2 id="pasos-title">Cómo armarla</h2>
+            <ol>
+              <li>Cuenta los electrones de valencia de todos los átomos.</li>
+              <li>Pon en el centro el átomo que forma más enlaces (nunca el hidrógeno) y los demás a su alrededor.</li>
+              <li>Pon un par de electrones entre cada par de átomos unidos.</li>
+              <li>Reparte los electrones que sobran en pares alrededor de los átomos de afuera.</li>
+              <li>Si a un átomo le falta para el octeto, mueve pares libres para formar enlaces dobles o triples.</li>
+              <li>Comprueba: cada átomo debe quedar con 8 electrones (el hidrógeno, con 2).</li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Toca un lado de un átomo para poner un electrón, o arrastra los electrones. Con el botón derecho del mouse, o con la herramienta Quitar, se quitan.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="lw-toast" role="status"></div>
+</body>
+</html>
